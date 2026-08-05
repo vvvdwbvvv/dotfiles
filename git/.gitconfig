@@ -1,0 +1,9 @@
+[credential "https://github.com"]
+	helper = 
+	helper = !/Users/vvvdwbvvv/.local/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !/Users/vvvdwbvvv/.local/bin/gh auth git-credential
+[user]
+	name = vvvdwbvvv
+	email = vvvdwbvvv@gmail.com

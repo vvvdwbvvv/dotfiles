@@ -1,0 +1,3 @@
+if (-r "$HOME/.local/share/cargo/env.tcsh") then
+  source "$HOME/.local/share/cargo/env.tcsh"
+endif

@@ -1,0 +1,88 @@
+{
+  "outline_panel": {
+    "indent_size": 20.0
+  },
+  "project_panel": {
+    "hide_root": false,
+    "diagnostic_badges": false,
+    "bold_folder_labels": true,
+    "indent_size": 15.0,
+    "git_status": true,
+    "file_icons": true,
+    "folder_icons": false,
+    "dock": "right"
+  },
+  "collaboration_panel": {
+    "button": false
+  },
+  "buffer_font_weight": 500.0,
+  "buffer_line_height": "comfortable",
+  "buffer_font_family": "MonoLisa Nerd Font Mono",
+  "agent_buffer_font_size": 11.0,
+  "agent_ui_font_size": 15.0,
+  "ui_font_weight": 500.0,
+  "ui_font_family": "Geist",
+  "terminal": {
+    "font_weight": 400.0,
+    "font_size": 13.0,
+    "font_family": "TX-02"
+  },
+  "ssh_connections": [
+    {
+      "host": "vvvdwbvvv",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/home/vvvdwbvvv/develop/pytorch"
+          ]
+        }
+      ]
+    },
+    {
+      "host": "workstation",
+      "args": [],
+      "projects": [
+        {
+          "paths": [
+            "/data/attsai5193/tifm_data"
+          ]
+        }
+      ]
+    }
+  ],
+  "telemetry": {
+    "diagnostics": false,
+    "metrics": false,
+    "anthropic_retention": false
+  },
+  "session": {
+    "trust_all_worktrees": true
+  },
+  "vim_mode": true,
+  "agent_servers": {
+    "claude-acp": {
+      "type": "registry"
+    },
+    "codex-acp": {
+      "default_config_options": {
+        "fast-mode": true,
+        "reasoning_effort": "max",
+        "model": "gpt-5.6-sol"
+      },
+      "type": "registry"
+    }
+  },
+  "icon_theme": {
+    "mode": "light",
+    "light": "Material Icon Theme",
+    "dark": "Material Icon Theme"
+  },
+  "ui_font_size": 16.0,
+  "buffer_font_size": 13.0,
+  "theme": {
+    "mode": "dark",
+    "light": "One Light",
+    "dark": "Yukinord"
+  }
+}

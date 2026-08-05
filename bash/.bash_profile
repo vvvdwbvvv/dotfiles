@@ -8,3 +8,5 @@ HISTFILESIZE=100000
 [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
 [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]] &&
   source "$SDKMAN_DIR/bin/sdkman-init.sh"
+
+[[ -r "$HOME/.bashrc" ]] && source "$HOME/.bashrc"

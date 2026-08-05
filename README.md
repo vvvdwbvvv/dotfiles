@@ -61,6 +61,19 @@ Applications that rewrite their own configuration can replace a symlink with a
 regular file. If `~/.config/btop/btop.conf` or `~/.claude/settings.json` stops
 being a link, move the file back into its package and re-stow.
 
+## Keeping `$HOME` clean
+
+Tools that would otherwise litter `$HOME` are redirected to XDG paths from
+`zsh/.zshenv` and `shell/.profile`: `CARGO_HOME`, `RUSTUP_HOME`, `NVM_DIR`,
+`SDKMAN_DIR`, `GVM_ROOT`, `NPM_CONFIG_CACHE`, `DOCKER_CONFIG`, `LESSHISTFILE`,
+`SQLITE_HISTORY`. Shell histories go to `$XDG_STATE_HOME`, and `compinit -d`
+keeps the completion dump out of `~/.zcompdump`. Adding a tool that writes to
+`$HOME` means adding its redirect here, not tolerating the file.
+
+Still unredirected, because no supported environment variable moves them:
+`.m2` (Maven artifacts), `.nuget`, `.vscode`, `.claude.json`, `.codex`,
+`.oysterun`, `.duckdb`, `.lima`.
+
 Keep secrets, histories, caches, package-manager installations, and generated
 state out of this repository. In particular, do not add `.zsh_history`,
 `.zsh_sessions`, `.cargo`, `.nvm`, `.sdkman`, `.rustup`, Zed's prompt database,

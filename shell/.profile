@@ -9,3 +9,8 @@ export PATH="$CARGO_HOME/bin:$HOME/.local/bin:$PATH"
 
 export NVM_DIR="${NVM_DIR:-$XDG_DATA_HOME/nvm}"
 export SDKMAN_DIR="${SDKMAN_DIR:-$XDG_DATA_HOME/sdkman}"
+
+export NPM_CONFIG_CACHE="${NPM_CONFIG_CACHE:-$XDG_CACHE_HOME/npm}"
+export DOCKER_CONFIG="${DOCKER_CONFIG:-$XDG_CONFIG_HOME/docker}"
+export LESSHISTFILE="${LESSHISTFILE:-$XDG_STATE_HOME/less/history}"
+export SQLITE_HISTORY="${SQLITE_HISTORY:-$XDG_STATE_HOME/sqlite/history}"

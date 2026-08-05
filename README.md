@@ -13,21 +13,21 @@ Preview changes from this directory:
 
 ```sh
 stow --simulate --verbose --target="$HOME" \
-  bash btop claude ghostty git karabiner nvim shell tcsh vim zed zsh
+  bash btop claude ghostty git hyper karabiner nvim shell tcsh vim zed zsh
 ```
 
 Apply them:
 
 ```sh
 stow --verbose --target="$HOME" \
-  bash btop claude ghostty git karabiner nvim shell tcsh vim zed zsh
+  bash btop claude ghostty git hyper karabiner nvim shell tcsh vim zed zsh
 ```
 
 Remove the links without deleting the files in this repository:
 
 ```sh
 stow --delete --verbose --target="$HOME" \
-  bash btop claude ghostty git karabiner nvim shell tcsh vim zed zsh
+  bash btop claude ghostty git hyper karabiner nvim shell tcsh vim zed zsh
 ```
 
 ## Layout
@@ -44,12 +44,14 @@ zed/.config/zed/settings.json      -> ~/.config/zed/settings.json
 zed/.config/zed/themes/            -> ~/.config/zed/themes/
 shell/.profile                     -> ~/.profile
 bash/.bash_profile                 -> ~/.bash_profile
+bash/.bashrc                       -> ~/.bashrc
 tcsh/.tcshrc                       -> ~/.tcshrc
 vim/.vimrc                         -> ~/.vimrc
 vim/.vim/                          -> ~/.vim/
 btop/.config/btop/                 -> ~/.config/btop/
 karabiner/.config/karabiner/*      -> ~/.config/karabiner/
 claude/.claude/settings.json       -> ~/.claude/settings.json
+hyper/.hyper.js                    -> ~/.hyper.js
 ```
 
 `karabiner` and `claude` link individual entries rather than whole directories,

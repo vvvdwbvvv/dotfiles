@@ -13,21 +13,21 @@ Preview changes from this directory:
 
 ```sh
 stow --simulate --verbose --target="$HOME" \
-  shell bash git ghostty nvim tcsh vim zed zsh
+  bash btop claude ghostty git karabiner nvim shell tcsh vim zed zsh
 ```
 
 Apply them:
 
 ```sh
 stow --verbose --target="$HOME" \
-  shell bash git ghostty nvim tcsh vim zed zsh
+  bash btop claude ghostty git karabiner nvim shell tcsh vim zed zsh
 ```
 
 Remove the links without deleting the files in this repository:
 
 ```sh
 stow --delete --verbose --target="$HOME" \
-  shell bash git ghostty nvim tcsh vim zed zsh
+  bash btop claude ghostty git karabiner nvim shell tcsh vim zed zsh
 ```
 
 ## Layout
@@ -47,10 +47,25 @@ bash/.bash_profile                 -> ~/.bash_profile
 tcsh/.tcshrc                       -> ~/.tcshrc
 vim/.vimrc                         -> ~/.vimrc
 vim/.vim/                          -> ~/.vim/
+btop/.config/btop/                 -> ~/.config/btop/
+karabiner/.config/karabiner/*      -> ~/.config/karabiner/
+claude/.claude/settings.json       -> ~/.claude/settings.json
 ```
+
+`karabiner` and `claude` link individual entries rather than whole directories,
+so the generated siblings alongside them (`automatic_backups`, sessions,
+caches) stay outside this repository. `vim/.vim/pack/themes/start/base16-vim`
+is a submodule; clone with `--recurse-submodules`.
+
+Applications that rewrite their own configuration can replace a symlink with a
+regular file. If `~/.config/btop/btop.conf` or `~/.claude/settings.json` stops
+being a link, move the file back into its package and re-stow.
 
 Keep secrets, histories, caches, package-manager installations, and generated
 state out of this repository. In particular, do not add `.zsh_history`,
 `.zsh_sessions`, `.cargo`, `.nvm`, `.sdkman`, `.rustup`, Zed's prompt database,
 or the generated contents of `.local`. Shell histories live under
-`$XDG_STATE_HOME`.
+`$XDG_STATE_HOME`. Deliberately unmanaged: `.config/gh` and
+`.config/github-copilot` (credentials), `.config/uv`, `.config/jgit`,
+`.config/fish/conf.d/uv.env.fish` (installer-generated), `.codex` (secrets and
+multi-gigabyte SQLite state).

@@ -1,4 +1,10 @@
-# Interactive setup, including HISTFILE, lives in .bashrc so that non-login
-# shells get it too.
-[[ -r "$HOME/.profile" ]] && source "$HOME/.profile"
-[[ -r "$HOME/.bashrc" ]] && source "$HOME/.bashrc"
+[[ -r ~/.profile ]] && . ~/.profile
+. "$HOME/.config/bash/vermgr.bash"
+
+if [[ $- == *i* && -r ~/.bashrc ]]; then
+  . ~/.bashrc
+fi
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/vvvdwbvvv/.local/bin:$PATH"

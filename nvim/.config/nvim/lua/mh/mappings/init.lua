@@ -87,9 +87,23 @@ M.keymap("t", "<C-h>", "<c-\\><c-n>:TmuxNavigateLeft<CR>")
 M.keymap("n", "<Leader>tm", "<cmd>TableModeToggle<cr>")
 M.keymap("n", "<Leader>u", "<cmd>Lazy update<cr>")
 
+-- outline.nvim (and friends) set 'winfixbuf' on their sidebar; bufferline's
+-- `:buffer N` then throws E1513. Hop to an editable window first.
+function M.goto_buf(i)
+  if vim.wo.winfixbuf then
+    for _, w in ipairs(api.nvim_tabpage_list_wins(0)) do
+      if not vim.wo[w].winfixbuf then
+        api.nvim_set_current_win(w)
+        break
+      end
+    end
+  end
+  require("bufferline").go_to(i, true)
+end
+
 for i = 1, 9 do
-  M.keymap("n", "<leader>" .. i, function() require("bufferline").go_to(i, true) end)
-  M.keymap("t", "<leader>" .. i, '<C-\\><C-n>:lua require"bufferline".go_(' .. i .. ", true)<CR>")
+  M.keymap("n", "<leader>" .. i, function() M.goto_buf(i) end)
+  M.keymap("t", "<leader>" .. i, '<C-\\><C-n><cmd>lua require("mh.mappings").goto_buf(' .. i .. ")<CR>")
 end
 
 vim.cmd("cnoreabbrev <silent> x lua require('mh.commands').BufDel()")

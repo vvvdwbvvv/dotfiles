@@ -127,7 +127,8 @@ local servers = {
   "jsonls",
   "dartls",
   -- "eslint-lsp",
-  "rust_analyzer",
+  -- rust_analyzer is owned by rustaceanvim; enabling it here starts a second,
+  -- conflicting client (see lua/plugins/rust.lua).
   "kotlin_lsp"
 }
 vim.lsp.enable(servers)

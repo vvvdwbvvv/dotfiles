@@ -13,21 +13,24 @@ Preview changes from this directory:
 
 ```sh
 stow --simulate --verbose --target="$HOME" \
-  bash btop claude ghostty git hyper karabiner nvim shell tcsh vim zed zsh
+  bash btop claude fzf ghostty git hyper karabiner lazydocker lazygit nvim \
+  shell tcsh tmux vim wezterm zed zsh
 ```
 
 Apply them:
 
 ```sh
 stow --verbose --target="$HOME" \
-  bash btop claude ghostty git hyper karabiner nvim shell tcsh vim zed zsh
+  bash btop claude fzf ghostty git hyper karabiner lazydocker lazygit nvim \
+  shell tcsh tmux vim wezterm zed zsh
 ```
 
 Remove the links without deleting the files in this repository:
 
 ```sh
 stow --delete --verbose --target="$HOME" \
-  bash btop claude ghostty git hyper karabiner nvim shell tcsh vim zed zsh
+  bash btop claude fzf ghostty git hyper karabiner lazydocker lazygit nvim \
+  shell tcsh tmux vim wezterm zed zsh
 ```
 
 ## Layout
@@ -45,18 +48,25 @@ zed/.config/zed/themes/            -> ~/.config/zed/themes/
 shell/.profile                     -> ~/.profile
 bash/.bash_profile                 -> ~/.bash_profile
 bash/.bashrc                       -> ~/.bashrc
+fzf/.fzf.bash                      -> ~/.fzf.bash
+fzf/.fzf.zsh                       -> ~/.fzf.zsh
 tcsh/.tcshrc                       -> ~/.tcshrc
+tmux/.tmux.conf                    -> ~/.tmux.conf
 vim/.vimrc                         -> ~/.vimrc
 vim/.vim/                          -> ~/.vim/
 btop/.config/btop/                 -> ~/.config/btop/
+wezterm/.config/wezterm/wezterm.lua -> ~/.config/wezterm/wezterm.lua
+lazygit/.config/lazygit/config.yml -> ~/.config/lazygit/config.yml
+lazydocker/.config/lazydocker/config.yml -> ~/.config/lazydocker/config.yml
 karabiner/.config/karabiner/*      -> ~/.config/karabiner/
 claude/.claude/settings.json       -> ~/.claude/settings.json
 hyper/.hyper.js                    -> ~/.hyper.js
 ```
 
-`karabiner` and `claude` link individual entries rather than whole directories,
-so the generated siblings alongside them (`automatic_backups`, sessions,
-caches) stay outside this repository. `vim/.vim/pack/themes/start/base16-vim`
+`karabiner`, `claude`, `lazygit`, `lazydocker`, and `wezterm` link individual
+entries rather than whole directories, so the generated siblings alongside
+them (`automatic_backups`, sessions, caches, state files) stay outside this
+repository. `vim/.vim/pack/themes/start/base16-vim`
 is a submodule; clone with `--recurse-submodules`.
 
 Applications that rewrite their own configuration can replace a symlink with a
@@ -83,4 +93,6 @@ or the generated contents of `.local`. Shell histories live under
 `$XDG_STATE_HOME`. Deliberately unmanaged: `.config/gh` and
 `.config/github-copilot` (credentials), `.config/uv`, `.config/jgit`,
 `.config/fish/conf.d/uv.env.fish` (installer-generated), `.codex` (secrets and
-multi-gigabyte SQLite state).
+multi-gigabyte SQLite state), `.fzf` (upstream git clone installed by fzf's
+own installer; only the `.fzf.bash`/`.fzf.zsh` rc snippets it writes are
+tracked, as the `fzf` package).

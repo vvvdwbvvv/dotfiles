@@ -1,3 +1,6 @@
 [submodule "vim/.vim/pack/themes/start/base16-vim"]
 	path = vim/.vim/pack/themes/start/base16-vim
 	url = https://github.com/tinted-theming/base16-vim.git
+[submodule "vim/.vim/pack/themes/start/nord-vim-darker"]
+	path = vim/.vim/pack/themes/start/nord-vim-darker
+	url = https://github.com/awzmb/nord-darker-nvim.git

@@ -8,4 +8,10 @@ set background=dark
 if has('termguicolors')
   set termguicolors
 endif
-colorscheme base24-space-gray-eighties
+colorscheme nord
+
+syntax on
+filetype plugin indent on
+set number
+set relativenumber
+set clipboard=unnamedplus

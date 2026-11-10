@@ -15,5 +15,25 @@ export SQLITE_HISTORY="$XDG_STATE_HOME/sqlite/history"
 
 export PATH="$CARGO_HOME/bin:$HOME/.local/bin:$PATH"
 
-# macOS Terminal otherwise creates ~/.zsh_sessions.
 export SHELL_SESSIONS_DISABLE=1
+
+export LANG=en_US.UTF-8
+export LC_ALL=en_US.UTF-8
+export EDITOR='nvim'
+
+export PROTOC="$HOME/.local/protoc/bin/protoc"
+export PATH="$HOME/.local/protoc/bin:$PATH"
+
+export PATH="$HOME/.grok/bin:$PATH"
+
+export PNPM_HOME="$HOME/.local/share/pnpm"
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PNPM_HOME/bin:$PATH" ;;
+esac
+
+[[ -r "$XDG_CONFIG_HOME/shell/secrets.sh" ]] && . "$XDG_CONFIG_HOME/shell/secrets.sh"
+
+# --- sglang-omni (no Homebrew) FFmpeg libs ---
+export DYLD_LIBRARY_PATH="$HOME/.local/sglang-omni/ffmpeg-build/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
+

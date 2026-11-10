@@ -1,35 +1,74 @@
-case $- in *i*) ;; *) return ;; esac
+case $- in
+  *i*) ;;
+  *) return ;;
+esac
 
-# Non-login interactive shells never read .bash_profile, so pull the
-# environment in here too. Sourcing twice is harmless; skipping it leaves
-# HISTFILE unset and bash writes ~/.bash_history.
-[[ -z "$XDG_STATE_HOME" && -r "$HOME/.profile" ]] && source "$HOME/.profile"
+if [[ -z ${XDG_STATE_HOME-} && -r ~/.profile ]]; then
+  . ~/.profile
+fi
+
+. "$HOME/.config/bash/vermgr.bash"
 
 mkdir -p "$XDG_STATE_HOME/bash"
 HISTFILE="$XDG_STATE_HOME/bash/history"
 HISTSIZE=100000
 HISTFILESIZE=100000
+shopt -s histappend
+
+if [[ -r "$HOME/.local/share/bash-completion/bash_completion" ]]; then
+  . "$HOME/.local/share/bash-completion/bash_completion"
+fi
+
+[[ -r /Library/Developer/CommandLineTools/usr/share/git-core/git-completion.bash ]] \
+  && . /Library/Developer/CommandLineTools/usr/share/git-core/git-completion.bash
+
+[[ -r "$HOME/.grok/completions/bash/grok.bash" ]] \
+  && . "$HOME/.grok/completions/bash/grok.bash"
+
+_ZO_DOCTOR=0
+eval "$(zoxide init bash)"
+eval "$(atuin init bash)"
+[ -f ~/.fzf.bash ] && . ~/.fzf.bash
 
 if [[ -r /Library/Developer/CommandLineTools/usr/share/git-core/git-prompt.sh ]]; then
-  source /Library/Developer/CommandLineTools/usr/share/git-core/git-prompt.sh
-  __powerline_prompt() {
-    __git_ps1_branch=$(__git_ps1 '%s')
-    if [[ -n "$__git_ps1_branch" ]]; then
-      PS1='\[\e[48;5;0m\e[38;5;15m\] \w \[\e[0m\e[38;5;0m\e[48;5;46m\]  ${__git_ps1_branch} \[\e[0m\e[38;5;46m\]\[\e[0m\] '
-    else
-      PS1='\[\e[48;5;0m\e[38;5;15m\] \w \[\e[0m\e[38;5;0m\]\[\e[0m\] '
-    fi
+  . /Library/Developer/CommandLineTools/usr/share/git-core/git-prompt.sh
+  GIT_PS1_SHOWDIRTYSTATE=1
+
+  __short_pwd() {
+    echo "$PWD" | sed -e "s|^$HOME|~|" -e 's|\([^/]\)[^/]*/|\1/|g'
   }
-  PROMPT_COMMAND="${PROMPT_COMMAND:+$PROMPT_COMMAND; }__powerline_prompt"
+
+  __custom_prompt() {
+    PS1="\[\033[38;5;34m\]$(__short_pwd)$(__git_ps1 " (%s)") $\[\033[0m\] "
+  }
+
+  if declare -p precmd_functions >/dev/null 2>&1; then
+    precmd_functions+=(__custom_prompt)
+  else
+    PROMPT_COMMAND="__custom_prompt${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
+  fi
 fi
 
 alias d='docker'
-alias ll='lsd -lAh'
-alias la='lsd -A'
+alias ls='eza --icons --group-directories-first'
+alias ll='eza -lh --icons --grid'
+alias ..='cd ..'
+alias ...='cd ../..'
+alias ga='git add'
+alias gc='git commit'
+alias gcm='git commit -m'
+alias gs='git status'
+alias gd='git diff'
+alias gf='git fetch'
+alias gm='git merge'
+alias gr='git rebase'
+alias gp='git push'
+alias gu='git unstage'
+alias gco='git checkout'
+alias gb='git branch'
+alias cd='z'
+alias copy='pbcopy'
 
-[[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
 
-# sdkman uses ${var^^}, which macOS's stock bash 3.2 cannot parse.
-if ((BASH_VERSINFO[0] >= 4)) && [[ -s "$SDKMAN_DIR/bin/sdkman-init.sh" ]]; then
-  source "$SDKMAN_DIR/bin/sdkman-init.sh"
-fi
+# Added by Antigravity CLI installer
+export PATH="/Users/vvvdwbvvv/.local/bin:$PATH"

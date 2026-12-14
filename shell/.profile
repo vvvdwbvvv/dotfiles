@@ -42,3 +42,6 @@ unset -f path_prepend
 
 # Added by Antigravity CLI installer
 export PATH="/Users/vvvdwbvvv/.local/bin:$PATH"
+
+# Vite+ bin (https://viteplus.dev)
+. "/Users/vvvdwbvvv/.config/vite-plus/env"

@@ -37,3 +37,6 @@ esac
 # --- sglang-omni (no Homebrew) FFmpeg libs ---
 export DYLD_LIBRARY_PATH="$HOME/.local/sglang-omni/ffmpeg-build/lib${DYLD_LIBRARY_PATH:+:$DYLD_LIBRARY_PATH}"
 
+
+# Vite+ bin (https://viteplus.dev)
+. "/Users/vvvdwbvvv/.config/vite-plus/env"

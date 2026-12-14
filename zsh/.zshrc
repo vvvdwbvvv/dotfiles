@@ -43,11 +43,23 @@ cat() {
       fi
     }
 
+export EZA_CONFIG_DIR="$HOME/.config/eza"
+
+eza() {
+  if [[ "$(defaults read -g AppleInterfaceStyle 2>/dev/null)" == "Dark" ]]; then
+    EZA_CONFIG_DIR="$HOME/.config/eza/dark" command eza "$@"
+  else
+    EZA_CONFIG_DIR="$HOME/.config/eza/light" command eza "$@"
+  fi
+}
+alias cdx='codex'
+alias me='muse exec'
 alias cl='clear'
 alias l='eza'
 alias tree='eza -T -L 2 -I'
 alias d='docker'
-alias la='lsd -A'
+alias dcu='docker context use'
+#alias la='lsd -A'
 alias ..='cd ..'
 alias ...='cd ../..'
 alias gadd='git add'
@@ -62,8 +74,8 @@ alias gp='git push'
 alias gu='git unstage'
 alias gco='git checkout'
 alias gbr='git branch'
-alias ls='eza --icons --group-directories-first'
-alias ll='eza -lh --icons --grid'
+alias ls='eza --group-directories-first'
+alias ll='eza -lh --grid --git --time-style relative'
 alias cd='z'
 alias cp='pbcopy'
 
@@ -91,3 +103,41 @@ autoload -Uz compinit && compinit && source <(entire completion zsh)
 
 # Added by Antigravity CLI installer
 export PATH="/Users/vvvdwbvvv/.local/bin:$PATH"
+
+# opencode
+export PATH=/Users/vvvdwbvvv/.opencode/bin:$PATH
+
+# Vite+ bin (https://viteplus.dev)
+. "/Users/vvvdwbvvv/.config/vite-plus/env"
+
+# >>> ai-notify >>>
+# Long-running commands get an AI-written (luna) iTerm2 notification.
+# Tune with AI_NOTIFY_MIN_SECONDS (default 30) and AI_NOTIFY_SKIP (space list).
+# Set AI_NOTIFY_DISABLE=1 to turn it off.
+if [[ -o interactive && -x $HOME/.local/bin/ai-notify ]]; then
+  autoload -Uz add-zsh-hook
+  zmodload zsh/datetime 2>/dev/null
+  typeset -g __ai_notify_start=0 __ai_notify_cmd=""
+  __ai_notify_preexec() {
+    __ai_notify_start=$EPOCHSECONDS
+    __ai_notify_cmd="$1"
+  }
+  __ai_notify_precmd() {
+    local ec=$?
+    (( __ai_notify_start > 0 )) || return
+    local dur=$(( EPOCHSECONDS - __ai_notify_start ))
+    local cmd="$__ai_notify_cmd"
+    __ai_notify_start=0; __ai_notify_cmd=""
+    [[ -n ${AI_NOTIFY_DISABLE:-} ]] && return
+    (( dur >= ${AI_NOTIFY_MIN_SECONDS:-30} )) || return
+    local prog="${cmd%% *}"
+    local skip=" ${AI_NOTIFY_SKIP:-vim nvim vi nano emacs less more man top htop ssh mosh claude codex muse} "
+    [[ "$skip" == *" $prog "* ]] && return
+    local session_tty="${TTY:-$(tty)}"
+    ( $HOME/.local/bin/ai-notify --exit $ec --secs $dur --cwd "$PWD" \
+        --tty "$session_tty" --cmd "$cmd" >/dev/null 2>&1 & )
+  }
+  add-zsh-hook preexec __ai_notify_preexec
+  add-zsh-hook precmd __ai_notify_precmd
+fi
+# <<< ai-notify <<<
